@@ -113,3 +113,15 @@ Console.WriteLine();
 o2.AddOrderItemAndAmount(m1, 2);
 
 Console.WriteLine(o2.ItemCount);
+
+
+//laver en foreach om til en while loop i menrepo og tester.
+//prøvede at lave en foreach på dictionary om til while, men det er vanskeligt med mobilnumre som keys.
+foreach (IMenuItem item in menRepo.GetAll())
+{
+    Console.WriteLine(item.ToString());
+}
+
+
+//test af getmenuitembynumber, lavet med for loop
+Console.WriteLine(menRepo.GetMenuItemByNo(3));

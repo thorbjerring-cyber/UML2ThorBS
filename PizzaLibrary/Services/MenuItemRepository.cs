@@ -37,23 +37,44 @@ namespace PizzaLibrary.Services
 
         }
 
-        public List<IMenuItem> GetAll()
+        public List<IMenuItem> GetAll() //laver while loop
         {
+            //List<IMenuItem> toBeReturned = new List<IMenuItem>();
+            //foreach (IMenuItem item in _menuItemList)
+            //{
+            //    toBeReturned.Add(item);
+            //}
+            //return toBeReturned;
+
             List<IMenuItem> toBeReturned = new List<IMenuItem>();
-            foreach (IMenuItem item in _menuItemList)
+            int i = 0;
+            while (i < _menuItemList.Count)
             {
-                toBeReturned.Add(item);
+                toBeReturned.Add(_menuItemList[i]);
+                i++;
             }
             return toBeReturned;
+
+
         }
 
-        public IMenuItem GetMenuItemByNo(int no)
+        public IMenuItem GetMenuItemByNo(int no) //laver for loop
         {
-            foreach (IMenuItem item in _menuItemList)
+            //foreach (IMenuItem item in _menuItemList)
+            //{
+            //    if (item.No == no)
+            //    {
+            //        return item;
+            //    }
+            //}
+            //return null;
+
+
+            for (int i = 0; i < _menuItemList.Count; i++)
             {
-                if (item.No == no)
+                if (_menuItemList[i].No == no)
                 {
-                    return item;
+                    return _menuItemList[i];
                 }
             }
             return null;
