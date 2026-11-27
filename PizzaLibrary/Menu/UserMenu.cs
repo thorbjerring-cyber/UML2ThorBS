@@ -10,7 +10,7 @@ using PizzaLibrary.Exceptions;
 
 public class UserMenu
 {
-    private static string mainMenuChoices = "\t1.Vis Menu\n\t2.Vis Kunder\n\t3.Add Customer\n\t4.Add menu item\n\tQ.Afslut\n\n\tIndtast valg:";
+    private static string mainMenuChoices = "\t1.Vis Menu\n\t2.Vis Kunder\n\t3.Add Customer\n\t4.Add menu item\n\t5.Create order\n\tQ.Afslut\n\n\tIndtast valg:";
 
     private CustomerRepository _customerRepository = new CustomerRepository();
     private MenuItemRepository _menuItemRepository = new MenuItemRepository();
@@ -119,8 +119,24 @@ public class UserMenu
                     //Man kunne lave controllerne speficikke. f.eks. addBeverageController.
                     //addMenuItemController.AddItem();
                     break;
+                case "5":
+                    Console.WriteLine("Lav ordre");
+                    Console.WriteLine("Indtast customers mobilnummer der er tilknyttet ordren");
+                    string mobileForOrder = Console.ReadLine();
+                    Console.WriteLine("Vælg id på menugenstand du vil tilføje og indtast id");
+                    int orderItemId = Convert.ToInt32(Console.ReadLine());
+                    Console.WriteLine("Indtast antal af valgt menu genstand");
+                    int numberOfMenuOrderItems = Convert.ToInt32(Console.ReadLine());
+
+                    Order o1 = new Order(_customerRepository.GetCustomerByMobile(mobileForOrder));
+                    o1.AddOrderItemAndAmount(_menuItemRepository.GetMenuItemByNo(orderItemId), numberOfMenuOrderItems);
+
+                    Console.WriteLine($"Din ordre er {o1.ToString()}");
+                    Console.ReadKey();
+
+                    break;
                 default:
-                    Console.WriteLine("Angiv et tal fra 1..4 eller q for afslut");
+                    Console.WriteLine("Angiv et tal fra 1..5 eller q for afslut");
                     break;
                    
             }

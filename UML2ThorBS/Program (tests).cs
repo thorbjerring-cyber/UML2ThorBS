@@ -46,8 +46,9 @@ foreach (ICustomer person in cusRepo.GetFromRoskilde())                     //te
     Console.WriteLine("Person fra Roskilde : "+person.ToString());
 }
 
-foreach (IMenuItem item in menRepo.GetAllByType(MenuType.PIZZECLASSSICHE))      //test af liste med given menu type. 
-{
+
+foreach (IMenuItem item in menRepo.GetAllByType(MenuType.PIZZECLASSSICHE))      //test af liste med given menu type.                       
+{                                                                               //getallbytype laver liste, jeg kører denne liste igennem
     Console.WriteLine("Pizza klassisk : " + item.ToString());
 }
 
@@ -99,3 +100,16 @@ CompanyInfo i2 = CompanyInfo.GetInstance;
 Console.WriteLine(i1.Equals(i2)); //returnerer true, hvilke vil sige at objektreferencerne peger på den samme instans
 
 
+
+
+
+
+//test af order
+Order o2 = new Order(c1);
+
+Console.WriteLine();
+Console.WriteLine();
+Console.WriteLine();
+o2.AddOrderItemAndAmount(m1, 2);
+
+Console.WriteLine(o2.ItemCount);

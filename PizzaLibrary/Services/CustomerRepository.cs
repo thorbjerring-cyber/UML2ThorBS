@@ -17,8 +17,6 @@ namespace PizzaLibrary.Services
             _customers = MockData.CustomerData;
         }
 
-        private int myVar;
-
         public int Count
         {
             get { return _customers.Count(); }

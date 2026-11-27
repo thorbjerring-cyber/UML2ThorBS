@@ -1,5 +1,7 @@
 <Solution>
   <Project Path="ConsoleMenu/ConsoleMenu.csproj" Id="4df0e9d5-d776-4c1f-8a41-655c600eb0d0" />
+  <Project Path="OrderTest/OrderTest.csproj" Id="fa4a7fb1-2e6d-493f-914e-a0e256f724b9" />
   <Project Path="PizzaLibrary/PizzaLibrary.csproj" />
+  <Project Path="TestProject1/MenuItemRepositoryTest.csproj" Id="fc8d29ec-a211-4ed6-a7d1-4535d41ec5c9" />
   <Project Path="UML2ThorBS/UML2ThorBS Tests.csproj" />
 </Solution>

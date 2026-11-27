@@ -15,6 +15,7 @@ namespace PizzaLibrary.Services
 
         public MenuItemRepository()
         {
+            //_menuItemList = new List<IMenuItem> (MockData.MenuItemData);
             _menuItemList = MockData.MenuItemData;
         }
         public int Count
@@ -24,6 +25,7 @@ namespace PizzaLibrary.Services
 
         public void AddMenuItem(IMenuItem menuItem)
         {
+            
             if (ContainsByname(menuItem.Name) == false)
             {
                 _menuItemList.Add(menuItem);
@@ -32,6 +34,7 @@ namespace PizzaLibrary.Services
             {
                 throw new MenuItemExist("Menu genstanden eksisterer allerede");
             }
+
         }
 
         public List<IMenuItem> GetAll()
@@ -74,7 +77,7 @@ namespace PizzaLibrary.Services
 
         public bool ContainsByname(string name)
         {
-            foreach (IMenuItem item in _menuItemList)
+            foreach(IMenuItem item in _menuItemList)
             {
                 if (item.Name.ToLower() == name.ToLower())
                 {
